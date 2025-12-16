@@ -1,0 +1,82 @@
+.body {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem; 
+}
+
+.event-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  color: var(--color-white);
+  max-width: 1000px;
+  padding: 0 1rem;
+}
+
+/* blocos da esquerda e direita */
+.event-block {
+  position: relative;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Linha do lado direito do bloco da esquerda */
+.event-block:first-child::after {
+  content: "";
+  position: absolute;
+  top: 0;             
+  right: -1.5rem;    
+  width: 0;          
+  height: 100%;       
+  border-right: 2px dotted var(--color-white);
+}
+
+/* Linha do lado esquerdo do bloco da direita */
+.event-block:last-child::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1.5rem;
+  width: 0;
+  height: 100%;
+  border-left: 2px dotted var(--color-white);
+}
+
+.event-number {
+  font-size: 4.5rem;
+  font-weight: bold;
+  color: var(--color-date);
+  text-shadow:
+    2px 2px 0 var(--color-stroke),
+    4px 4px 6px rgba(0, 0, 0, 0.6);
+  display: block;
+}
+
+.event-label {
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+}
+
+/* endereço */
+.event-center {
+  text-align: center;
+  max-width: 50vw;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-shadow:
+    2px 2px 0 var(--color-stroke),
+    4px 4px 6px rgba(0, 0, 0, 0.6);
+}
+
+.event-title {
+  color: var(--color-date);
+  text-shadow:
+    2px 2px 0 var(--color-stroke),
+    4px 4px 6px rgba(0, 0, 0, 0.6);
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 0.5rem;
+}

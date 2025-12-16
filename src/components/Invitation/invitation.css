@@ -1,0 +1,127 @@
+.invitation-container {
+  position: relative;
+  font-family: var(--font-primary);
+  z-index: 1;
+
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+
+  padding: clamp(1.5rem, 4vw, 3rem) 1.5rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.video-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  z-index: -1;
+}
+
+.invitation-cover {
+  position: fixed;
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.65);
+
+  z-index: 10;
+}
+
+
+.cover-content {
+  text-align: center;
+  color: var(--color-white);
+  max-width: 600px;
+  padding: 0 1.5rem;
+}
+
+.cover-content h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 2rem;
+  text-shadow: var(--color-text-shadow);
+}
+
+
+.invitation-content {
+  position: relative;
+  z-index: 1;
+}
+
+.open-btn {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  color: var(--color-white);
+  text-shadow: 2px 2px 0 var(--color-stroke);
+  background: var(--bg-overlay); 
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 1;
+}
+
+.open-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--stroke-color-1),
+    var(--stroke-color-2),
+    var(--stroke-color-3)
+  );
+  background-size: 300% 100%;
+  animation: borderMove 5s linear infinite;
+  -webkit-mask: linear-gradient(var(--color-white) 0 0) content-box,
+    linear-gradient(var(--color-white) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+@keyframes borderMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+/* responsividade */
+@media (max-width: 768px) {
+  .cover-content h1 {
+    font-size: 2.2rem;
+    padding: 0 1rem;
+  }
+
+  .open-btn {
+    font-size: 1rem;
+    padding: 0.8rem 1.5rem;
+  }
+}

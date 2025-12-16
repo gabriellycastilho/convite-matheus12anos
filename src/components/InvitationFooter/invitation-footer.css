@@ -1,0 +1,100 @@
+.buttons-container {
+  display: flex;
+  gap: 1rem;            
+  justify-content: center;
+  flex-wrap: nowrap;      
+  margin-top: 1rem;
+  padding: 1.5rem;
+}
+
+/* Botões quadrados */
+.buttons-container button {
+  position: relative;
+  font-family: var(--font-primary);
+  padding: 0.8rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-white);
+  background: rgba(0, 0, 0, 0.15); 
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 6px;      
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.2s, box-shadow 0.2s;
+  min-width: auto;       
+  text-align: center;
+}
+
+.copy-btn {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-second);
+  color: var(--color-white);
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s, color 0.3s;
+}
+
+.copy-btn.copied {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-dark);
+}
+
+/* Hover */
+.buttons-container button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+
+/* Borda animada */
+.buttons-container button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 6px;      
+  background: linear-gradient(90deg, var(--stroke-color-1), var(--stroke-color-2), var(--stroke-color-3));
+  background-size: 300% 100%;
+  animation: borderMove 5s linear infinite;
+  -webkit-mask: linear-gradient(var(--color-white) 0 0) content-box, linear-gradient(var(--color-white) 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+}
+
+/* Animação da borda */
+@keyframes borderMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* Lista de dicas */
+.dicas-list {
+  font-family: var(--font-text);
+  padding: 0;
+  margin: 0;
+}
+
+.dicas-list li {
+  position: relative;
+  padding-left: 2rem; /* espaço para o ícone */
+  margin-bottom: 0.8rem;
+  list-style: none; 
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Emoji ou ícone de aranha antes de cada item */
+.dicas-list li::before {
+  content: '🕷️';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1rem;
+  line-height: 1;
+}

@@ -1,0 +1,153 @@
+.header {
+  width: 100%;
+  text-align: center;
+  padding-top: 0;
+}
+
+/* Wrapper */
+.name-wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Nome */
+.name {
+  font-size: clamp(2.4rem, 6vw, 3.2rem);
+  line-height: 1;
+  color: var(--color-primary);
+  text-shadow: 
+    2px 2px 0 var(--color-stroke),
+    4px 4px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Idade */
+.year {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  line-height: 1;
+  color: var(--color-second);
+  font-weight: bold;
+  margin: 0;
+  position: relative;
+  top: -2.2rem;
+
+  text-shadow: 
+    2px 2px 0 var(--color-stroke),
+    4px 4px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Mensagem */
+.message {
+  position: relative;
+  margin-top: -1.8rem;
+  max-width: 75%;
+  padding: 1.1rem 1.3rem;
+
+  font-size: clamp(1rem, 2.8vw, 1.2rem);
+  line-height: 1.6;
+  text-align: center;
+  color: var(--color-white);
+
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  z-index: 1;
+}
+
+/* Borda animada */
+.message::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    90deg,
+    var(--stroke-color-1),
+    var(--stroke-color-2),
+    var(--stroke-color-3)
+  );
+  background-size: 300% 100%;
+  animation: borderMove 5s linear infinite;
+
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  z-index: -1;
+}
+
+/* Chamada final */
+.message .call {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  text-shadow: 2px 2px 0 var(--color-stroke);
+}
+
+/* responsividade */
+
+/* TABLET */
+@media (min-width: 768px) {
+  .name {
+    font-size: 3.8rem;
+  }
+
+  .year {
+    font-size: 2.1rem;
+    top: -2.8rem;
+  }
+
+  .message {
+    max-width: 600px;
+    font-size: 1.25rem;
+    margin-top: -2rem;
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  .name {
+    font-size: 4.6rem;
+  }
+
+  .year {
+    font-size: 2.4rem;
+    top: -3.2rem;
+  }
+
+  .message {
+    max-width: 650px;
+    font-size: 1.3rem;
+    padding: 1.3rem 1.6rem;
+  }
+}
+
+/* TELAS GRANDES / TV */
+@media (min-width: 1440px) {
+  .name {
+    font-size: 5.2rem;
+  }
+
+  .year {
+    font-size: 2.6rem;
+    top: -3.6rem;
+  }
+
+  .message {
+    max-width: 720px;
+    font-size: 1.35rem;
+  }
+}
+
+
