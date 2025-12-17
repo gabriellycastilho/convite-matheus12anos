@@ -30,22 +30,52 @@
 /* Botões quadrados */
 .buttons-container button {
   position: relative;
+  appearance: none; 
+  -webkit-appearance: none;
   font-family: var(--font-primary);
   padding: 0.8rem 1.2rem;
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-white);
   background: var(--glass-bg);
+  
+  /* Backdrop filter pode bugar a máscara no Safari se o z-index não estiver perfeito */
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  
   border-radius: 6px;
-  border: var(--glass-border-strong);
+  border: none; 
   cursor: pointer;
-  overflow: hidden;
+  overflow: visible; 
   z-index: 1;
   transition: transform 0.2s, box-shadow 0.2s;
-  min-width: auto;
   text-align: center;
+}
+
+.buttons-container button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px; 
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--stroke-color-1),
+    var(--stroke-color-2),
+    var(--stroke-color-3)
+  );
+  background-size: 300% 100%;
+  animation: borderMove 5s linear infinite;
+
+  /* SINTAXE DE MÁSCARA COMPATÍVEL COM SAFARI */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  
+  -webkit-mask-composite: destination-out; 
+  mask-composite: exclude;
+  
+  z-index: -1;
+  pointer-events: none;
 }
 
 .copy-btn {
@@ -63,45 +93,7 @@
 .copy-btn.copied {
   background: var(--copy-bg);
   color: var(--color-text-dark);
-}
-
-/* Hover */
-.buttons-container button:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-button);
-}
-
-/* Borda animada */
-.buttons-container button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 2px;
-  border-radius: 6px;
-  background: linear-gradient(
-    90deg,
-    var(--stroke-color-1),
-    var(--stroke-color-2),
-    var(--stroke-color-3)
-  );
-  background-size: 300% 100%;
-  animation: borderMove 5s linear infinite;
-  -webkit-mask: linear-gradient(var(--color-white) 0 0) content-box,
-    linear-gradient(var(--color-white) 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  z-index: -1;
-}
-
-/* Animação da borda */
-@keyframes borderMove {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 300% 50%;
-  }
-}
+}   
 
 /* Lista de dicas */
 .dicas-list {

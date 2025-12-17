@@ -92,11 +92,15 @@
   );
   background-size: 300% 100%;
   animation: borderMove 5s linear infinite;
-  -webkit-mask: linear-gradient(var(--color-white) 0 0) content-box,
-    linear-gradient(var(--color-white) 0 0);
-  -webkit-mask-composite: xor;
+   /* SINTAXE DE MÁSCARA COMPATÍVEL COM SAFARI */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  
+  -webkit-mask-composite: destination-out; 
   mask-composite: exclude;
+  
   z-index: -1;
+  pointer-events: none;
 }
 
 @keyframes borderMove {
