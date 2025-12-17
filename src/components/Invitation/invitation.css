@@ -1,17 +1,12 @@
 .invitation-container {
-  position: relative;
   font-family: var(--font-primary);
-  z-index: 1;
-
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-
-  padding: clamp(1.5rem, 4vw, 3rem) 1.5rem;
+  min-height: 100vh;
+  overflow: hidden;
 
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
 .background-video {

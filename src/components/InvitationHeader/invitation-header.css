@@ -1,10 +1,36 @@
+:root {
+  /* CORES */
+  --color-primary: #ff0000;
+  --color-second: #0a3d91;
+  --color-white: #ffffff;
+
+  /* STROKES */
+  --color-stroke: rgba(0, 0, 0, 0.85);
+  --stroke-color-1: #e10600;
+  --stroke-color-2: #0a3d91;
+  --stroke-color-3: #b10000;
+
+  /* SHADOWS */
+  --shadow-name: 2px 2px 0 var(--color-stroke), 4px 4px 6px rgba(0, 0, 0, 0.6);
+
+  --shadow-text-soft: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  /* GLASS */
+  --glass-bg: rgba(0, 0, 0, 0.15);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+
+  /* FONTES */
+  --font-primary: "Bangers", cursive;
+}
+
+/* ================= HEADER ================= */
+
 .header {
   width: 100%;
   text-align: center;
   padding-top: 0;
 }
 
-/* Wrapper */
 .name-wrapper {
   display: inline-flex;
   flex-direction: column;
@@ -12,62 +38,48 @@
   position: relative;
 }
 
-/* Nome */
 .name {
-  font-size: clamp(2.4rem, 6vw, 3.2rem);
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
   line-height: 1;
   color: var(--color-primary);
-  text-shadow: 
-    2px 2px 0 var(--color-stroke),
-    4px 4px 6px rgba(0, 0, 0, 0.6);
+  text-shadow: var(--shadow-name);
 }
 
-/* Idade */
 .year {
-  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-size: clamp(1.9rem, 4.8vw, 2.6rem);
   line-height: 1;
   color: var(--color-second);
   font-weight: bold;
   margin: 0;
   position: relative;
-  top: -2.2rem;
-
-  text-shadow: 
-    2px 2px 0 var(--color-stroke),
-    4px 4px 6px rgba(0, 0, 0, 0.6);
+  top: clamp(-2.4rem, -4.5vw, -3.6rem);
+  text-shadow: var(--shadow-name);
 }
 
-/* Mensagem */
 .message {
   position: relative;
-  margin-top: -1.8rem;
-  max-width: 75%;
-  padding: 1.1rem 1.3rem;
-
-  font-size: clamp(1rem, 2.8vw, 1.2rem);
+  margin-top: clamp(-1.8rem, -3vw, -2rem);
+  width: 90%;
+  max-width: 720px;
+  padding: clamp(0.8rem, 2vw, 1.3rem) clamp(1rem, 4vw, 1.6rem);
+  font-size: clamp(1rem, 2.8vw, 1.35rem);
   line-height: 1.6;
   text-align: center;
   color: var(--color-white);
-
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--glass-bg);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-
+  border: var(--glass-border);
+  box-shadow: var(--shadow-text-soft);
   z-index: 1;
 }
 
-/* Borda animada */
 .message::before {
   content: "";
   position: absolute;
   inset: 0;
   padding: 2px;
   border-radius: 14px;
-
   background: linear-gradient(
     90deg,
     var(--stroke-color-1),
@@ -76,26 +88,59 @@
   );
   background-size: 300% 100%;
   animation: borderMove 5s linear infinite;
-
-  -webkit-mask: linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-
   z-index: -1;
 }
 
-/* Chamada final */
 .message .call {
   display: inline-block;
   margin-top: 0.6rem;
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: clamp(1rem, 3vw, 1.05rem);
   color: var(--color-primary);
   text-shadow: 2px 2px 0 var(--color-stroke);
 }
 
-/* responsividade */
+/* Responsividade */
+@media (max-width: 375px) {
+  .name {
+    font-size: clamp(2.6rem, 8vw, 3.2rem);
+  }
+
+  .year {
+    font-size: clamp(1.7rem, 5vw, 2rem);
+    top: -2.2rem;
+  }
+
+  .message {
+    max-width: 70%;
+  }
+
+  .message {
+    max-width: 70%;
+  }
+}
+
+@media (max-width: 480px) {
+  .message {
+    width: 85%;
+    margin-top: -1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .name {
+    font-size: clamp(3.2rem, 5vw, 4.6rem);
+  }
+  .year {
+    top: clamp(-2.5rem, -4vw, -3.2rem);
+  }
+  .message {
+    width: 80%;
+  }
+}
 
 /* TABLET */
 @media (min-width: 768px) {
@@ -149,5 +194,3 @@
     font-size: 1.35rem;
   }
 }
-
-
