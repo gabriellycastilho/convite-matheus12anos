@@ -24,11 +24,10 @@
 }
 
 /* ================= HEADER ================= */
-
 .header {
   width: 100%;
   text-align: center;
-  padding-top: 0;
+  margin-top: -2rem;
 }
 
 .name-wrapper {
@@ -62,7 +61,7 @@
   width: 90%;
   max-width: 720px;
   padding: clamp(0.8rem, 2vw, 1.3rem) clamp(1rem, 4vw, 1.6rem);
-  font-size: clamp(1rem, 2.8vw, 1.35rem);
+  font-size: clamp(1.1rem, 2.3vw, 3rem);
   line-height: 1.6;
   text-align: center;
   color: var(--color-white);
@@ -115,10 +114,7 @@
   }
 
   .message {
-    max-width: 70%;
-  }
-
-  .message {
+    font-size: clamp(1rem, 2.8vw, 3rem);
     max-width: 70%;
   }
 }
